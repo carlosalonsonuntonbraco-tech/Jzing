@@ -1,0 +1,53 @@
+/* ESTUDIO: Bloque de estilos resenas-y-resultados. Se conserva el orden de carga de la V2. */
+/* ESTUDIO: Distribuye los campos y escalas de valoracion. */
+/* Formulario de reseña (W-10) ----------------------------------------------- */
+.jz-form__legend-note { font-size: .85rem; color: var(--c-text-2); }
+.jz-step-block { margin: 0 0 var(--space-5); padding: var(--space-5); border: 1px solid var(--c-line); border-radius: var(--r-panel); background: var(--c-surface); min-width: 0; }
+.jz-step-block > legend { display: flex; align-items: center; gap: .6rem; padding: 0 .4rem; font-weight: 600; font-size: 1.05rem; }
+.jz-step-block__num { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--c-primary); color: var(--c-on-primary); font-size: .9rem; }
+.jz-form__subtitle { font-size: 1rem; margin: var(--space-5) 0 var(--space-2); padding-top: var(--space-4); border-top: 1px solid var(--c-line); }
+.jz-step-block > .jz-form__subtitle:first-of-type { border-top: 0; padding-top: 0; margin-top: var(--space-2); }
+.jz-form__row { display: grid; gap: 0 var(--space-4); grid-template-columns: 1fr; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 40em) { .jz-form__row { grid-template-columns: 1fr 1fr; } }
+.jz-form__actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+.jz-rating { margin: 0 0 var(--space-4); padding: var(--space-3) 0; border: 0; border-bottom: 1px dashed var(--c-line); min-width: 0; }
+.jz-rating__legend { font-weight: 500; padding: 0; }
+.jz-rating .jz-help { margin: .15rem 0 .5rem; }
+.jz-rating__scale { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.jz-rating__end { font-size: .75rem; color: var(--c-text-2); max-width: 6.5rem; }
+.jz-rating__opt { position: relative; }
+.jz-rating__opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.jz-rating__opt > .jz-num { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--c-line-strong); border-radius: var(--r-control); background: var(--c-surface); font-weight: 600; cursor: pointer; transition: background-color var(--t-fast), border-color var(--t-fast); }
+.jz-rating__opt:hover > .jz-num { border-color: var(--c-primary); }
+.jz-rating__opt input:checked + .jz-num { background: var(--c-primary); color: var(--c-on-primary); border-color: var(--c-primary); }
+.jz-rating__opt input:focus-visible + .jz-num { outline: 3px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--c-focus-ring); }
+.jz-rating.is-invalid .jz-num { border-color: var(--c-error); }
+
+.jz-privacy-preview { display: flex; gap: .6rem; align-items: flex-start; padding: var(--space-4); border-radius: var(--r-control); background: var(--c-success-bg); color: var(--c-success); }
+.jz-privacy-preview p { margin: 0; color: var(--c-text); font-size: .9rem; }
+.jz-privacy-preview .jz-icon { margin-top: .1rem; }
+
+/* ESTUDIO: Estilos del listado personal de reseñas. */
+/* Mis reseñas ----------------------------------------------------------------- */
+.jz-impact { display: flex; gap: .75rem; align-items: center; padding: var(--space-4) var(--space-5); margin-bottom: var(--space-4); border-radius: var(--r-panel); background: var(--jz-resaltador); color: var(--jz-tinta); font-weight: 500; }
+.jz-impact p { margin: 0; }
+.jz-my-reviews { display: grid; gap: var(--space-4); margin-top: var(--space-4) !important; }
+.jz-my-review__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); align-items: flex-start; }
+.jz-my-review__title { font-size: 1.05rem; margin: 0; }
+.jz-my-review__meta { display: flex; flex-wrap: wrap; gap: var(--space-4); font-size: .85rem; color: var(--c-text-2); }
+.jz-my-review__actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.jz-my-review__actions form { margin: 0; }
+
+/* ESTUDIO: Estilos de los resultados de busqueda. */
+/* Busqueda ------------------------------------------------------------------- */
+.jz-interpretation { display: flex; gap: .5rem; align-items: flex-start; padding: .75rem 1rem; margin-bottom: var(--space-5); border-radius: var(--r-control); background: var(--c-accent-bg); color: var(--c-accent-text); }
+.jz-search-tips { margin-top: var(--space-4); }
+.jz-page-head .jz-search { margin-top: var(--space-4); max-width: 46rem; }
+
+/* ESTUDIO: Estilos de la pantalla de ruta no encontrada. */
+/* 404 */
+.jz-404 { text-align: center; }
+.jz-404 .jz-search { text-align: left; margin: var(--space-5) auto; }
+.jz-404__code { margin: 0; font-size: clamp(4rem, 12vw, 7rem); font-weight: 700; line-height: 1; color: var(--c-primary); text-shadow: 6px 6px 0 var(--jz-resaltador); }

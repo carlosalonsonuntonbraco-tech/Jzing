@@ -1,0 +1,104 @@
+/* ESTUDIO: Bloque de estilos estilos-generales. Se conserva el orden de carga de la V2. */
+/* GUIA DE ESTUDIO JZING
+ * selector { propiedad: valor; } es la estructura de una regla CSS.
+ * .clase selecciona una clase HTML; #id selecciona un identificador.
+ * [atributo] selecciona elementos por atributo; :hover indica puntero encima.
+ * display flex distribuye en un eje; display grid organiza filas y columnas.
+ * margin es espacio exterior; padding es espacio interior; gap separa elementos.
+ * width y height controlan tamaño; rem depende de la fuente raiz; em del tamaño de fuente del contexto.
+ * color cambia texto; background cambia fondo; border dibuja bordes.
+ * var(--nombre) recupera una variable CSS. Las reglas posteriores pueden sobrescribir otras.
+ * @media aplica reglas solo si se cumple una condicion; @keyframes define etapas de una animacion.
+ */
+/* ==========================================================================
+   JZING - estilos-generales.css
+   Tokens de la guia de estilos (informe JZING, Tabla 69 y 71), temas de
+   accesibilidad, tipografia y reset.
+   ========================================================================== */
+
+/* ESTUDIO: Aqui se cambian los colores globales. Los nombres que empiezan con -- son propiedades personalizadas. */
+/* 1. Paleta exacta del informe ------------------------------------------- */
+:root {
+	--jz-azul: #2a44c8;          /* Azul tinta: botones primarios, enlaces, barras de la huella */
+	--jz-azul-700: #1e3296;      /* Azul profundo: activo y hover */
+	--jz-azul-100: #d9dffa;      /* Azul 100: avatares */
+	--jz-azul-50: #edf0fc;       /* Azul 50: seleccion y chips activos */
+	--jz-resaltador: #ffd84d;    /* Resaltador: mejor valor y foco */
+	--jz-tinta: #151b33;         /* Tinta: texto principal y secciones oscuras */
+	--jz-pizarra: #4a5270;       /* Gris pizarra: texto secundario */
+	--jz-terciario: #6b7390;     /* Texto terciario (Tabla 71) */
+	--jz-niebla: #f3f5fa;        /* Niebla: fondo de la aplicacion */
+	--jz-exito: #0e7c66;
+	--jz-exito-bg: #e3f4ef;
+	--jz-adv: #8a5200;
+	--jz-adv-bg: #fdf1dc;
+	--jz-error: #b93424;
+	--jz-error-bg: #fbe7e4;
+	--jz-linea: #dde1ec;
+	--jz-claro-sobre-tinta: #c9cee0;
+
+	/* 2. Tokens semanticos (los temas solo cambian estos) */
+	--c-bg: var(--jz-niebla);
+	--c-surface: #ffffff;
+	--c-surface-2: var(--jz-azul-50);
+	--c-text: var(--jz-tinta);
+	--c-text-2: var(--jz-pizarra);
+	--c-text-3: var(--jz-terciario);
+	--c-line: var(--jz-linea);
+	--c-line-strong: #c3c9da;
+	--c-primary: var(--jz-azul);
+	--c-primary-hover: var(--jz-azul-700);
+	--c-on-primary: #ffffff;
+	--c-link: var(--jz-azul);
+	--c-accent-bg: var(--jz-azul-50);
+	--c-accent-text: var(--jz-azul-700);
+	--c-avatar: var(--jz-azul-100);
+	--c-highlight: var(--jz-resaltador);
+	--c-on-highlight: var(--jz-tinta);
+	--c-dark: var(--jz-tinta);
+	--c-on-dark: #ffffff;
+	--c-on-dark-2: var(--jz-claro-sobre-tinta);
+	--c-success: var(--jz-exito);
+	--c-success-bg: var(--jz-exito-bg);
+	--c-warning: var(--jz-adv);
+	--c-warning-bg: var(--jz-adv-bg);
+	--c-error: var(--jz-error);
+	--c-error-bg: var(--jz-error-bg);
+	--c-seg-empty: #e3e7f1;
+	--c-focus: var(--jz-resaltador);
+	--c-focus-ring: var(--jz-tinta);
+	--c-shadow: 21 27 51;
+
+	/* Tipografia (4.1.2): Poppins 400/500/600, cifras tabulares */
+	--jz-font: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+	--jz-scale: 1;
+	--jz-leading: 1.5;
+	--jz-tracking: normal;
+	--jz-word: normal;
+
+	/* Radios (4.1.4): 8 px controles, 14 px paneles, pildora en chips */
+	--r-control: 8px;
+	--r-panel: 14px;
+	--r-pill: 999px;
+
+	--space-1: .25rem;
+	--space-2: .5rem;
+	--space-3: .75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4.5rem;
+
+	--container: 76rem;
+	--container-narrow: 50rem;
+	--header-h: 4.25rem;
+	--shadow-1: 0 1px 2px rgb(var(--c-shadow) / .06), 0 1px 1px rgb(var(--c-shadow) / .04);
+	--shadow-2: 0 8px 24px rgb(var(--c-shadow) / .08), 0 2px 6px rgb(var(--c-shadow) / .05);
+	--shadow-3: 0 18px 50px rgb(var(--c-shadow) / .18);
+	--ease: cubic-bezier(.2, .7, .2, 1);
+	--t-fast: 140ms;
+	--t-med: 240ms;
+	color-scheme: light;
+}
+

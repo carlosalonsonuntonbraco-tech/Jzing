@@ -1,0 +1,115 @@
+/* ESTUDIO: Bloque de estilos accesibilidad. Se conserva el orden de carga de la V2. */
+/* ESTUDIO: Los atributos de html aplicados por js de cada funcionalidad activan los temas sin cambiar las pantallas. */
+/* 3. Temas del panel de accesibilidad ------------------------------------- */
+
+/* ESTUDIO: Sobrescribe las variables de colores para fondos oscuros y texto claro. */
+/* Oscuro: contrastes verificados Minimo 4,5:1 para texto (ver docs/06-pruebas.md) */
+[data-theme="dark"] {
+	--c-bg: #0e1325;
+	--c-surface: #171d36;
+	--c-surface-2: #1f2747;
+	--c-text: #eef0f8;
+	--c-text-2: #c9cee0;
+	--c-text-3: #a7aec8;
+	--c-line: #313a5e;
+	--c-line-strong: #46507a;
+	--c-primary: #8fa1ff;
+	--c-primary-hover: #b3c0ff;
+	--c-on-primary: #0e1325;
+	--c-link: #a9b6ff;
+	--c-accent-bg: #252f5a;
+	--c-accent-text: #d4dbff;
+	--c-avatar: #2b376b;
+	--c-dark: #05070f;
+	--c-success: #5fd5b6;
+	--c-success-bg: #0f2e28;
+	--c-warning: #f2b766;
+	--c-warning-bg: #36270e;
+	--c-error: #ff9282;
+	--c-error-bg: #3b1915;
+	--c-seg-empty: #2c3458;
+	--c-focus-ring: #000000;
+	--c-shadow: 0 0 0;
+	color-scheme: dark;
+}
+
+/* ESTUDIO: Sobrescribe los colores y refuerza bordes y enlaces. */
+/* Alto contraste: negro sobre blanco, bordes marcados y enlaces subrayados */
+[data-theme="contrast"] {
+	--c-bg: #ffffff;
+	--c-surface: #ffffff;
+	--c-surface-2: #ffffff;
+	--c-text: #000000;
+	--c-text-2: #000000;
+	--c-text-3: #1f1f1f;
+	--c-line: #000000;
+	--c-line-strong: #000000;
+	--c-primary: #1e3296;
+	--c-primary-hover: #000000;
+	--c-on-primary: #ffffff;
+	--c-link: #1e3296;
+	--c-accent-bg: #ffffff;
+	--c-accent-text: #000000;
+	--c-avatar: #ffffff;
+	--c-dark: #000000;
+	--c-on-dark-2: #ffffff;
+	--c-success: #00513f;
+	--c-success-bg: #ffffff;
+	--c-warning: #5c3600;
+	--c-warning-bg: #ffffff;
+	--c-error: #8c1d10;
+	--c-error-bg: #ffffff;
+	--c-seg-empty: #ffffff;
+	--shadow-1: none;
+	--shadow-2: none;
+}
+[data-theme="contrast"] a { text-decoration: underline; }
+[data-theme="contrast"] .jz-card,
+[data-theme="contrast"] .jz-panel,
+[data-theme="contrast"] .jz-badge,
+[data-theme="contrast"] .jz-chip,
+[data-theme="contrast"] .jz-seg { border: 2px solid #000; }
+[data-theme="contrast"] .jz-seg::before { background: #000 !important; }
+
+/* ESTUDIO: Cambia las variables de fondo segun data-tint cuando no hay tema oscuro o contraste. */
+/* Fondos de lectura (solo con tema claro) */
+:root:not([data-theme="dark"]):not([data-theme="contrast"])[data-tint="cream"] { --c-bg: #f8f1df; --c-surface: #fffbf1; --c-surface-2: #f3ead2; --c-line: #e5dcc4; --c-text-3: #5b6380; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"])[data-tint="blue"]  { --c-bg: #e8eff9; --c-surface: #f6f9fe; --c-surface-2: #dde7f6; --c-line: #d3dced; --c-text-3: #5b6380; }
+:root:not([data-theme="dark"]):not([data-theme="contrast"])[data-tint="gray"]  { --c-bg: #eeece6; --c-surface: #faf9f5; --c-surface-2: #e7e4dc; --c-line: #dcd8ce; --c-text-3: #5b6380; }
+
+/* ESTUDIO: Modifica la escala de fuente segun data-scale. */
+/* Tamaño del texto */
+[data-scale="0"] { --jz-scale: .9; }
+[data-scale="1"] { --jz-scale: 1; }
+[data-scale="2"] { --jz-scale: 1.125; }
+[data-scale="3"] { --jz-scale: 1.25; }
+[data-scale="4"] { --jz-scale: 1.5; }
+
+/* ESTUDIO: Define letter-spacing y word-spacing para las preferencias de lectura. */
+/* Espaciado (WCAG 1.4.12: hasta 0,12 em entre letras y 0,16 em entre palabras) */
+[data-tracking="wide"]  { --jz-tracking: .05em; --jz-word: .08em; }
+[data-tracking="wider"] { --jz-tracking: .12em; --jz-word: .16em; }
+
+/* ESTUDIO: Cambia la altura de linea mediante la variable correspondiente. */
+/* Interlineado */
+[data-leading="relaxed"] { --jz-leading: 1.8; }
+[data-leading="loose"]   { --jz-leading: 2; }
+
+/* ESTUDIO: Asocia los atributos de fuente con familias de letra. */
+/* Tipografias alternativas */
+[data-font="atkinson"] { --jz-font: "Atkinson Hyperlegible", "Poppins", system-ui, sans-serif; }
+[data-font="lexend"]   { --jz-font: "Lexend", "Poppins", system-ui, sans-serif; }
+[data-font="system"]   { --jz-font: Verdana, Tahoma, "Segoe UI", system-ui, sans-serif; }
+
+[data-links="underline"] a:not(.jz-btn) { text-decoration: underline !important; text-underline-offset: .18em; }
+
+/* ESTUDIO: Respeta la preferencia del sistema y la seleccion del panel. */
+/* Animaciones reducidas (preferencia del sistema o del panel) */
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after {
+	animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+

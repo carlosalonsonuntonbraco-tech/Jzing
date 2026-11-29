@@ -1,0 +1,34 @@
+/* ESTUDIO: Bloque de estilos comparador. Se conserva el orden de carga de la V2. */
+/* ESTUDIO: Estilos de la tabla y controles de comparacion. */
+/* Comparador (W-08) --------------------------------------------------------- */
+.jz-share { display: flex; flex-wrap: wrap; gap: .5rem; }
+.jz-compare-summary { display: flex; gap: .5rem; align-items: flex-start; padding: .85rem 1rem; border-radius: var(--r-control); background: var(--jz-resaltador); color: var(--jz-tinta); font-weight: 500; }
+.jz-compare-tools { display: flex; flex-wrap: wrap; gap: .5rem var(--space-5); align-items: center; justify-content: space-between; margin: var(--space-4) 0; }
+.jz-compare-tools p { margin: 0; font-size: .85rem; }
+.jz-icon--best { color: var(--jz-adv); }
+.jz-compare-scroll { overflow-x: auto; border: 1px solid var(--c-line); border-radius: var(--r-panel); background: var(--c-surface); box-shadow: var(--shadow-1); }
+.jz-compare-scroll:focus-visible { outline: 3px solid var(--c-focus); }
+.jz-compare { width: 100%; min-width: calc(10rem + var(--cols, 3) * 12rem); border-collapse: separate; border-spacing: 0; font-size: .92rem; }
+.jz-compare th, .jz-compare td { padding: .8rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--c-line); }
+.jz-compare thead th { vertical-align: bottom; background: var(--c-surface); }
+.jz-compare tbody tr:nth-child(odd) td, .jz-compare tbody tr:nth-child(odd) .jz-compare__attr { background: var(--c-bg); }
+.jz-compare tbody tr:last-child th, .jz-compare tbody tr:last-child td { border-bottom: 0; }
+/* ESTUDIO: Mantiene visibles los nombres de atributos al desplazarse horizontalmente. */
+/* Columna de atributos fija al desplazar en movil (HU-29 CA03) */
+.jz-compare__attr { position: sticky; left: 0; z-index: 1; width: 10rem; min-width: 9rem; background: var(--c-surface); font-weight: 600; color: var(--c-text); box-shadow: 1px 0 0 var(--c-line); }
+.jz-compare__name { display: block; margin: .35rem 0; font-size: 1.05rem; font-weight: 600; color: var(--c-text); text-decoration: none; }
+.jz-compare__name:hover { color: var(--c-link); text-decoration: underline; }
+.jz-compare__remove { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; font-size: .85rem; color: var(--c-error); }
+.jz-compare__remove .jz-icon { width: 1rem; height: 1rem; }
+.jz-compare__value { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.jz-compare__value strong { font-size: 1.05rem; }
+.jz-compare td.is-best { background: color-mix(in srgb, var(--jz-resaltador) 30%, var(--c-surface)) !important; }
+.jz-best { display: inline-flex; align-items: center; gap: .2rem; padding: .05rem .45rem; border-radius: var(--r-pill); background: var(--jz-resaltador); color: var(--jz-tinta); font-size: .72rem; font-weight: 700; }
+.jz-best .jz-icon { width: .9rem; height: .9rem; }
+.jz-minibar { display: block; height: .4rem; margin-top: .45rem; border-radius: var(--r-pill); background: var(--c-seg-empty); overflow: hidden; }
+.jz-minibar span { display: block; height: 100%; background: var(--c-primary); border-radius: inherit; }
+.jz-compare.only-diff tr[data-diff="0"] { display: none; }
+.jz-compare-note { margin-top: var(--space-3); font-size: .85rem; }
+.jz-compare-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: var(--space-4); }
+.jz-compare-resume { text-align: center; margin-top: var(--space-4); }
+

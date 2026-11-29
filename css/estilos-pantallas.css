@@ -1,0 +1,93 @@
+/* ESTUDIO: Bloque de estilos estilos-pantallas. Se conserva el orden de carga de la V2. */
+/* GUIA DE ESTUDIO JZING
+ * selector { propiedad: valor; } es la estructura de una regla CSS.
+ * .clase selecciona una clase HTML; #id selecciona un identificador.
+ * [atributo] selecciona elementos por atributo; :hover indica puntero encima.
+ * display flex distribuye en un eje; display grid organiza filas y columnas.
+ * margin es espacio exterior; padding es espacio interior; gap separa elementos.
+ * width y height controlan tamaño; rem depende de la fuente raiz; em del tamaño de fuente del contexto.
+ * color cambia texto; background cambia fondo; border dibuja bordes.
+ * var(--nombre) recupera una variable CSS. Las reglas posteriores pueden sobrescribir otras.
+ * @media aplica reglas solo si se cumple una condicion; @keyframes define etapas de una animacion.
+ */
+/* ==========================================================================
+   JZING - pages.css
+   Portada, fichas, comparador y formularios.
+   ========================================================================== */
+
+/* ESTUDIO: Diseña el primer bloque de la pagina de inicio. */
+/* Portada: hero (W-01) ---------------------------------------------------- */
+.jz-hero { padding-block: clamp(2.5rem, 6vw, 5rem); background:
+	radial-gradient(60rem 30rem at 85% -10%, var(--c-accent-bg), transparent 70%),
+	var(--c-bg); }
+.jz-hero__grid { display: grid; gap: var(--space-6); grid-template-columns: 1fr; align-items: center; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 64em) { .jz-hero__grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: var(--space-7); } }
+.jz-kicker { margin: 0 0 var(--space-3); font-size: .85rem; font-weight: 600; }
+.jz-hero__title { font-size: clamp(2rem, 1.2rem + 3.2vw, 3.35rem); line-height: 1.1; margin-bottom: var(--space-4); max-width: 18ch; }
+.jz-hero__text { font-size: 1.1rem; color: var(--c-text-2); max-width: 52ch; margin-bottom: var(--space-5); }
+.jz-hero .jz-search { margin-bottom: var(--space-3); }
+.jz-hero__actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: var(--space-2); }
+.jz-hero__trust { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin-top: var(--space-4) !important; font-size: .88rem; color: var(--c-success); font-weight: 500; }
+.jz-hero__trust li { display: inline-flex; align-items: center; gap: .35rem; }
+.jz-hero__card { max-width: 34rem; justify-self: center; width: 100%; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (max-width: 47.99em) { .jz-hero__actions .jz-btn { flex: 1 1 auto; } }
+
+/* ESTUDIO: Organiza las cifras destacadas de la demo. */
+/* Franja de cifras (tinta) */
+.jz-band { background: var(--c-dark); color: var(--c-on-dark); padding-block: var(--space-6); }
+.jz-band__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 48em) { .jz-band__stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.jz-band__stats li { display: flex; flex-direction: column; gap: .15rem; }
+.jz-band__stats strong { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.3rem); color: var(--jz-resaltador); line-height: 1; }
+.jz-band__stats span { color: var(--c-on-dark-2); font-size: .9rem; }
+
+/* ESTUDIO: Distribuye los pasos de uso. */
+/* Pasos */
+.jz-steps { display: grid; gap: var(--space-4); grid-template-columns: 1fr; counter-reset: steps; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 48em) { .jz-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 64em) { .jz-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.jz-step { position: relative; padding: var(--space-5); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-panel); }
+.jz-step__num { display: block; font-size: .8rem; font-weight: 700; color: var(--c-accent-text); margin-bottom: var(--space-3); }
+.jz-step > .jz-icon { position: absolute; top: var(--space-5); right: var(--space-5); width: 1.6rem; height: 1.6rem; color: var(--c-primary); }
+.jz-step h3 { font-size: 1.05rem; margin-bottom: var(--space-2); }
+.jz-step p { margin: 0; color: var(--c-text-2); font-size: .92rem; }
+
+/* ESTUDIO: Presenta las dimensiones en una rejilla. */
+/* Dimensiones */
+.jz-dims-list { display: grid; gap: .6rem; margin: 0; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 48em) { .jz-dims-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.jz-dims-list__item { padding: var(--space-4); border-radius: var(--r-control); background: var(--c-bg); border: 1px solid var(--c-line); }
+.jz-dims-list dt { font-weight: 600; margin-bottom: .25rem; }
+.jz-dims-list dt::before { content: ""; display: inline-block; width: .6rem; height: .6rem; margin-right: .5rem; border-radius: 2px; background: var(--c-primary); }
+.jz-dims-list dd { margin: 0; color: var(--c-text-2); font-size: .9rem; }
+
+/* ESTUDIO: Presenta puntuaciones, comentarios y acciones de reseñas. */
+/* Reseñas responsables */
+.jz-trust { display: grid; gap: var(--space-4); grid-template-columns: 1fr; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 48em) { .jz-trust { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.jz-trust li { display: flex; gap: var(--space-3); padding: var(--space-5); background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-panel); }
+.jz-trust li > .jz-icon { width: 1.6rem; height: 1.6rem; color: var(--c-primary); margin-top: .1rem; }
+.jz-trust h3 { font-size: 1rem; margin-bottom: .25rem; }
+.jz-trust p { margin: 0; color: var(--c-text-2); font-size: .92rem; }
+.jz-trust__note { margin-top: var(--space-4); font-size: .9rem; }
+
+/* ESTUDIO: Diseña la seccion que invita a abrir el chat. */
+/* Llamado al asistente */
+.jz-cta { background: var(--c-dark); color: var(--c-on-dark); }
+.jz-cta__inner { display: grid; gap: var(--space-5); align-items: center; }
+/* ESTUDIO: Esta consulta adapta el estilo a la condicion indicada por @media. */
+@media (min-width: 64em) { .jz-cta__inner { grid-template-columns: 1.2fr 1fr; } }
+.jz-cta__title { color: var(--c-on-dark); }
+.jz-cta p { color: var(--c-on-dark-2); margin: 0; }
+.jz-cta__actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.jz-cta .jz-chip--button { background: transparent; color: var(--c-on-dark); border-color: rgb(201 206 224 / .5); }
+.jz-cta .jz-chip--button:hover { border-color: var(--jz-resaltador); color: var(--jz-resaltador); }
+.jz-cta__note { width: 100%; font-size: .85rem; }
+
